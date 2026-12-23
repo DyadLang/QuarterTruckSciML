@@ -28,6 +28,16 @@ produced them:
 - suspension damping
 - friction force
 
+## Get this demo
+
+This demo is part of the [DyadDemos](https://github.com/DyadLang/DyadDemos) collection.
+Get it on its own with:
+
+```sh
+git clone https://github.com/DyadLang/QuarterTruckSciML.git
+cd QuarterTruckSciML
+```
+
 ## Layout
 
 | Path                                  | What                                                     |
