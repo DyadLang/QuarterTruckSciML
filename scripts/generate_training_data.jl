@@ -8,7 +8,7 @@ columns) to `assets/data/truck_sin_full_train.csv` — this is the file consumed
 `TruckFullNNTrainingAnalysis` and `TruckFullNNTrainingAnalysisLBFGS`.
 =#
 
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 import DyadInterface
 using DyadInterface: artifacts
 using CSV, DataFrames

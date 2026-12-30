@@ -5,7 +5,7 @@
 # comma-separated subset for retrying analyses after a failure.
 # DYAD_UPGRADE_ADAM_MAXITERS / DYAD_UPGRADE_LBFGS_MAXITERS optionally select
 # smaller training budgets; their defaults retain the declared 5000 / 200.
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 using DyadInterface
 using ModelingToolkit
 using DyadModelOptimizer: search_space_names
@@ -78,35 +78,35 @@ function validate_analysis(f, name)
 end
 
 validate_analysis("TestHalfSineBumpTransient") do
-    QuarterTruckSciML.TestHalfSineBumpTransient(; )
+    QuarterTruckSciMLDemo.TestHalfSineBumpTransient(; )
 end
 
 validate_analysis("TestISO8608RoadTransient") do
-    QuarterTruckSciML.TestISO8608RoadTransient(; )
+    QuarterTruckSciMLDemo.TestISO8608RoadTransient(; )
 end
 
 validate_analysis("TestDenseISO8608RoadTransient") do
-    QuarterTruckSciML.TestDenseISO8608RoadTransient(; )
+    QuarterTruckSciMLDemo.TestDenseISO8608RoadTransient(; )
 end
 
 validate_analysis("QuarterTruckReferenceTransient") do
-    QuarterTruckSciML.QuarterTruckReferenceTransient(; )
+    QuarterTruckSciMLDemo.QuarterTruckReferenceTransient(; )
 end
 
 validate_analysis("AnalysisFullNNSin") do
-    QuarterTruckSciML.AnalysisFullNNSin(; )
+    QuarterTruckSciMLDemo.AnalysisFullNNSin(; )
 end
 
 validate_analysis("QuarterTruckCalibrationAnalysis") do
-    QuarterTruckSciML.QuarterTruckCalibrationAnalysis(; )
+    QuarterTruckSciMLDemo.QuarterTruckCalibrationAnalysis(; )
 end
 
 validate_analysis("TruckFullNNTrainingAnalysis") do
-    QuarterTruckSciML.TruckFullNNTrainingAnalysis(; optimizer_maxiters = parse(Int, get(ENV, "DYAD_UPGRADE_ADAM_MAXITERS", "5000")), results_path = joinpath(OUTPUT, "adam_weights.csv"))
+    QuarterTruckSciMLDemo.TruckFullNNTrainingAnalysis(; optimizer_maxiters = parse(Int, get(ENV, "DYAD_UPGRADE_ADAM_MAXITERS", "5000")), results_path = joinpath(OUTPUT, "adam_weights.csv"))
 end
 
 validate_analysis("TruckFullNNTrainingAnalysisLBFGS") do
-    QuarterTruckSciML.TruckFullNNTrainingAnalysisLBFGS(; optimizer_maxiters = parse(Int, get(ENV, "DYAD_UPGRADE_LBFGS_MAXITERS", "200")), initial_values_path = joinpath(OUTPUT, "adam_weights.csv"), results_path = joinpath(OUTPUT, "lbfgs_weights.csv"))
+    QuarterTruckSciMLDemo.TruckFullNNTrainingAnalysisLBFGS(; optimizer_maxiters = parse(Int, get(ENV, "DYAD_UPGRADE_LBFGS_MAXITERS", "200")), initial_values_path = joinpath(OUTPUT, "adam_weights.csv"), results_path = joinpath(OUTPUT, "lbfgs_weights.csv"))
 end
 
 isempty(FAILURES) || error("Failed analyses: $(join(FAILURES, ", "))")

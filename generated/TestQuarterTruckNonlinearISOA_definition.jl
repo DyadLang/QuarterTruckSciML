@@ -65,12 +65,12 @@ Nonlinear ground-truth quarter truck (tire cubic + compression-only + friction +
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type QuarterTruckSciML.QuarterTruckConfigurable
+  # Subcomponent model of type QuarterTruckSciMLDemo.QuarterTruckConfigurable
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = QuarterTruckSciML.QuarterTruckConfigurable(; tire_k3=Float64(10000000.0), tire_compression_only=Float64(1.0), friction_Fc=Float64(500.0), seat_driver_n=0.5, __overrides = __sub_model_overrides))
-  # Subcomponent iso_road of type QuarterTruckSciML.DenseISO8608Road
+  push!(__systems, @named model = QuarterTruckSciMLDemo.QuarterTruckConfigurable(; tire_k3=Float64(10000000.0), tire_compression_only=Float64(1.0), friction_Fc=Float64(500.0), seat_driver_n=0.5, __overrides = __sub_model_overrides))
+  # Subcomponent iso_road of type QuarterTruckSciMLDemo.DenseISO8608Road
   __sub_iso_road_overrides = __pop_subcomponent_overrides!(__overrides, "iso_road")
-  push!(__systems, @named iso_road = QuarterTruckSciML.DenseISO8608Road(; roughness=0.000001, speed=speed, start_time=Float64(0.0), __overrides = __sub_iso_road_overrides))
+  push!(__systems, @named iso_road = QuarterTruckSciMLDemo.DenseISO8608Road(; roughness=0.000001, speed=speed, start_time=Float64(0.0), __overrides = __sub_iso_road_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

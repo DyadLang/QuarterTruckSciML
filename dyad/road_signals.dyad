@@ -102,11 +102,11 @@ component DenseISO8608Road
   "Baseline offset [m]"
   parameter offset::Distance = 0.0
   "Harmonic amplitudes [m]"
-  parameter amp::Real[N] = QuarterTruckSciML.iso8608_amplitudes(N, lambda_min, lambda_max, roughness)
+  parameter amp::Real[N] = QuarterTruckSciMLDemo.iso8608_amplitudes(N, lambda_min, lambda_max, roughness)
   "Spatial frequencies [cycles/m]"
-  parameter freq::Real[N] = QuarterTruckSciML.iso8608_frequencies(N, lambda_min, lambda_max)
+  parameter freq::Real[N] = QuarterTruckSciMLDemo.iso8608_frequencies(N, lambda_min, lambda_max)
   "Phase offsets [rad]"
-  parameter phase::Real[N] = QuarterTruckSciML.iso8608_phases(N)
+  parameter phase::Real[N] = QuarterTruckSciMLDemo.iso8608_phases(N)
   "Partial sums for harmonic accumulation"
   variable s::Real[N]
 relations

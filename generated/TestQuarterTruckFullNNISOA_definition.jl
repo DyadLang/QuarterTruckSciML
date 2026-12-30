@@ -65,12 +65,12 @@ Full-NN gray-box quarter truck driven by ISO 8608 Class A — trained weights ar
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type QuarterTruckSciML.QuarterTruckFullNN
+  # Subcomponent model of type QuarterTruckSciMLDemo.QuarterTruckFullNN
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = QuarterTruckSciML.QuarterTruckFullNN(; __overrides = __sub_model_overrides))
-  # Subcomponent iso_road of type QuarterTruckSciML.DenseISO8608Road
+  push!(__systems, @named model = QuarterTruckSciMLDemo.QuarterTruckFullNN(; __overrides = __sub_model_overrides))
+  # Subcomponent iso_road of type QuarterTruckSciMLDemo.DenseISO8608Road
   __sub_iso_road_overrides = __pop_subcomponent_overrides!(__overrides, "iso_road")
-  push!(__systems, @named iso_road = QuarterTruckSciML.DenseISO8608Road(; roughness=0.000001, speed=speed, start_time=Float64(0.0), __overrides = __sub_iso_road_overrides))
+  push!(__systems, @named iso_road = QuarterTruckSciMLDemo.DenseISO8608Road(; roughness=0.000001, speed=speed, start_time=Float64(0.0), __overrides = __sub_iso_road_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

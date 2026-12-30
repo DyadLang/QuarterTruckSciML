@@ -12,7 +12,7 @@ hand-built `ODEProblem`. Reports per-observable RMS errors for linear-vs-truth
 and NN-vs-truth, and renders overlay plots showing all three predictions.
 =#
 
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 include("result_checks.jl")
 import DyadInterface
 using DyadInterface: TransientAnalysis, artifacts, ODEAlg
@@ -63,13 +63,13 @@ signal_rms(x) = sqrt(mean(abs2, x .- mean(x)))
 error_rms(a, b) = sqrt(mean(abs2, a .- b))
 
 @info "Simulating linear baseline on ISO 8608 Class A"
-df_lin = run_transient(QuarterTruckSciML.TestQuarterTruckLinearISOA(; name=:h))
+df_lin = run_transient(QuarterTruckSciMLDemo.TestQuarterTruckLinearISOA(; name=:h))
 
 @info "Simulating nonlinear ground truth on ISO 8608 Class A"
-df_gt  = run_transient(QuarterTruckSciML.TestQuarterTruckNonlinearISOA(; name=:h))
+df_gt  = run_transient(QuarterTruckSciMLDemo.TestQuarterTruckNonlinearISOA(; name=:h))
 
 @info "Simulating full-NN gray-box on ISO 8608 Class A"
-df_nn  = run_transient(QuarterTruckSciML.TestQuarterTruckFullNNISOA(; name=:h);
+df_nn  = run_transient(QuarterTruckSciMLDemo.TestQuarterTruckFullNNISOA(; name=:h);
                        nn_weights=weights_flat)
 
 errs = Dict{String, NamedTuple}()

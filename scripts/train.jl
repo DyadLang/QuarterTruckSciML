@@ -1,7 +1,7 @@
 # Run the declared 5000 Adam / 200 LBFGS schedule. Results go to ARGS[1]
 # (or a fresh temporary directory), preserving the shipped pretrained weights.
 # Runtime depends on the AD backend, solver and machine; see followup-validation.md.
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 using DyadInterface
 using Logging
 include("result_checks.jl")
@@ -53,7 +53,7 @@ end
 @info "Stage 1: Adam (5000 iterations, lr=1e-3)" output=OUTPUT
 started = time()
 adam = with_logger(TrainingLogger(-1, started)) do
-    QuarterTruckSciML.TruckFullNNTrainingAnalysis(; name=:adam, results_path=ADAM_PATH)
+    QuarterTruckSciMLDemo.TruckFullNNTrainingAnalysis(; name=:adam, results_path=ADAM_PATH)
 end
 report_stage("Adam", adam, time()-started)
 # Adam's library adapter can return Default at the iteration limit. Preserve and
@@ -69,7 +69,7 @@ artifacts(adam, :ResultsExport)
 @info "Stage 2: LBFGS refinement (up to 200 iterations)"
 started = time()
 lbfgs = with_logger(TrainingLogger(-1, started)) do
-    QuarterTruckSciML.TruckFullNNTrainingAnalysisLBFGS(; name=:lbfgs,
+    QuarterTruckSciMLDemo.TruckFullNNTrainingAnalysisLBFGS(; name=:lbfgs,
         initial_values_path=ADAM_PATH, results_path=LBFGS_PATH)
 end
 report_stage("LBFGS", lbfgs, time()-started)

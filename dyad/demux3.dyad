@@ -24,7 +24,7 @@ metadata {
         "attrs": {}
       }
     ],
-    "icons": {"default": "dyad://QuarterTruckSciML/Demux_3.svg"},
+    "icons": {"default": "dyad://QuarterTruckSciMLDemo/Demux_3.svg"},
     "path": {},
     "doc": {"behavior": true},
     "deprecated": null

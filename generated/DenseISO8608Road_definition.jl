@@ -65,9 +65,9 @@ Dense ISO 8608 road profile with N harmonics for broadband spectral excitation.
   haskey(__overrides, "freq") && (freq = pop!(__overrides, "freq"))
 
   ### Deferred keyword defaults (defaults referencing other keyword arguments)
-  isnothing(phase) && (phase = QuarterTruckSciML.iso8608_phases(N))
-  isnothing(amp) && (amp = QuarterTruckSciML.iso8608_amplitudes(N, lambda_min, lambda_max, roughness))
-  isnothing(freq) && (freq = QuarterTruckSciML.iso8608_frequencies(N, lambda_min, lambda_max))
+  isnothing(phase) && (phase = QuarterTruckSciMLDemo.iso8608_phases(N))
+  isnothing(amp) && (amp = QuarterTruckSciMLDemo.iso8608_amplitudes(N, lambda_min, lambda_max, roughness))
+  isnothing(freq) && (freq = QuarterTruckSciMLDemo.iso8608_frequencies(N, lambda_min, lambda_max))
 
   ### Structural Parameters (functions)
 

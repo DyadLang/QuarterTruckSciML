@@ -18,7 +18,7 @@ Three observables are saved as the "measurements" in DyadData format:
 Output: `assets/data/calibration_measurements.csv` (1001 rows over 10 s @ 100 Hz).
 =#
 
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 import DyadInterface
 using ModelingToolkit
 using OrdinaryDiffEqDefault
@@ -28,7 +28,7 @@ const OUTDIR = joinpath(@__DIR__, "..", "assets", "data")
 isdir(OUTDIR) || mkpath(OUTDIR)
 
 @info "Simulating perturbed-truth nonlinear truck on ISO 8608 Class A"
-@named h = QuarterTruckSciML.TestQuarterTruckNonlinearISOA()
+@named h = QuarterTruckSciMLDemo.TestQuarterTruckNonlinearISOA()
 sys = mtkcompile(h)
 
 # Truth values applied via ODEProblem parameter overrides on the compiled

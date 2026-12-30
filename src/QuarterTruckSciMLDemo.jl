@@ -1,4 +1,4 @@
-module QuarterTruckSciML
+module QuarterTruckSciMLDemo
 
 using Random
 using Lux
@@ -84,4 +84,4 @@ end
 
 include("../generated/module.jl")
 
-end # module QuarterTruckSciML
+end # module QuarterTruckSciMLDemo

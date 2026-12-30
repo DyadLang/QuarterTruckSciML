@@ -6,7 +6,7 @@
 
 using DyadInterface
 using DyadModelOptimizer: AbstractCalibrationAnalysisSpec, CalibrationAnalysisSpec
-@component function QuarterTruckCalibrationAnalysis__System(; name = nothing, var"alg"=ODEAlg.Auto(), var"start"=0.0, var"stop"=10.0, var"abstol"=1e-10, var"reltol"=1e-10, var"saveat"=0.01, var"dtmax"=0, var"data"=DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/calibration_measurements.csv"; independent_var="timestamp", dependent_vars=["tire_F(t)", "suspension_travel(t)", "seat_a(t)"]), var"depvars_names"=["model.tire_to_road.f", "model.tire_to_body.s_rel", "model.seat.a"], var"loss_func"=DyadModelOptimizer.LossFunc.SquaredL2Loss(), var"search_space_names"=["model.body_m", "model.tire_to_body_c", "model.tire_to_body_d", "model.friction_Fc"], var"search_space_lb"=[270.0, 16000.0, 900.0, 0.0], var"search_space_ub"=[330.0, 24000.0, 2100.0, 1000.0], var"calibration_alg"=DyadModelOptimizer.CalibrationAlg.SingleShooting(), var"multiple_shooting_trajectories"=0, var"pem_gain"=0.0, var"optimizer"=DyadModelOptimizer.OptimizerAlg.Auto(), var"adtype"=DyadModelOptimizer.ADChoice.Auto(), var"sensealg"=DyadModelOptimizer.SensitivityAlg.Auto(), var"optimizer_abstol"=1e-8, var"optimizer_maxiters"=100, var"optimizer_maxtime"=0.0, var"optimizer_verbose"=false, var"diagnostics"=DyadModelOptimizer.DiagnosticsLevel.CalibrationTracking(), var"results_path"="", __overrides = Dict{String, Any}())
+@component function QuarterTruckCalibrationAnalysis__System(; name = nothing, var"alg"=ODEAlg.Auto(), var"start"=0.0, var"stop"=10.0, var"abstol"=1e-10, var"reltol"=1e-10, var"saveat"=0.01, var"dtmax"=0, var"data"=DyadData.DyadTimeseries("dyad://QuarterTruckSciMLDemo/data/calibration_measurements.csv"; independent_var="timestamp", dependent_vars=["tire_F(t)", "suspension_travel(t)", "seat_a(t)"]), var"depvars_names"=["model.tire_to_road.f", "model.tire_to_body.s_rel", "model.seat.a"], var"loss_func"=DyadModelOptimizer.LossFunc.SquaredL2Loss(), var"search_space_names"=["model.body_m", "model.tire_to_body_c", "model.tire_to_body_d", "model.friction_Fc"], var"search_space_lb"=[270.0, 16000.0, 900.0, 0.0], var"search_space_ub"=[330.0, 24000.0, 2100.0, 1000.0], var"calibration_alg"=DyadModelOptimizer.CalibrationAlg.SingleShooting(), var"multiple_shooting_trajectories"=0, var"pem_gain"=0.0, var"optimizer"=DyadModelOptimizer.OptimizerAlg.Auto(), var"adtype"=DyadModelOptimizer.ADChoice.Auto(), var"sensealg"=DyadModelOptimizer.SensitivityAlg.Auto(), var"optimizer_abstol"=1e-8, var"optimizer_maxiters"=100, var"optimizer_maxtime"=0.0, var"optimizer_verbose"=false, var"diagnostics"=DyadModelOptimizer.DiagnosticsLevel.CalibrationTracking(), var"results_path"="", __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -149,9 +149,9 @@ using DyadModelOptimizer: AbstractCalibrationAnalysisSpec, CalibrationAnalysisSp
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type QuarterTruckSciML.TestQuarterTruckNonlinearISOA
+  # Subcomponent model of type QuarterTruckSciMLDemo.TestQuarterTruckNonlinearISOA
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = QuarterTruckSciML.TestQuarterTruckNonlinearISOA(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = QuarterTruckSciMLDemo.TestQuarterTruckNonlinearISOA(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -180,7 +180,7 @@ export QuarterTruckCalibrationAnalysis__System
   var"reltol"::Float64 = 1e-10
   var"saveat"::Float64 = 0.01
   var"dtmax"::Float64 = 0
-  var"data"::DyadData.DyadTimeseries = DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/calibration_measurements.csv"; independent_var="timestamp", dependent_vars=["tire_F(t)", "suspension_travel(t)", "seat_a(t)"])
+  var"data"::DyadData.DyadTimeseries = DyadData.DyadTimeseries("dyad://QuarterTruckSciMLDemo/data/calibration_measurements.csv"; independent_var="timestamp", dependent_vars=["tire_F(t)", "suspension_travel(t)", "seat_a(t)"])
   var"depvars_names"::Array{String, 1} = ["model.tire_to_road.f", "model.tire_to_body.s_rel", "model.seat.a"]
   var"loss_func"::DyadModelOptimizer.LossFunc.Type = DyadModelOptimizer.LossFunc.SquaredL2Loss()
   var"search_space_names"::Array{String, 1} = ["model.body_m", "model.tire_to_body_c", "model.tire_to_body_d", "model.friction_Fc"]
@@ -199,7 +199,7 @@ export QuarterTruckCalibrationAnalysis__System
   var"diagnostics"::DyadModelOptimizer.DiagnosticsLevel.Type = DyadModelOptimizer.DiagnosticsLevel.CalibrationTracking()
   var"results_path"::String = ""
   # Nonlinear ground-truth quarter truck (tire cubic + compression-only + friction + viscoelastic seat) driven by ISO 8608 Class A. This is the 'truth' against which linear and NN models are compared.
-  var"model"::Union{Nothing, System} = QuarterTruckSciML.TestQuarterTruckNonlinearISOA(; name=:TestQuarterTruckNonlinearISOA)
+  var"model"::Union{Nothing, System} = QuarterTruckSciMLDemo.TestQuarterTruckNonlinearISOA(; name=:TestQuarterTruckNonlinearISOA)
   __system::System = QuarterTruckCalibrationAnalysis__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"data"=var"data", var"depvars_names"=var"depvars_names", var"loss_func"=var"loss_func", var"search_space_names"=var"search_space_names", var"search_space_lb"=var"search_space_lb", var"search_space_ub"=var"search_space_ub", var"calibration_alg"=var"calibration_alg", var"multiple_shooting_trajectories"=var"multiple_shooting_trajectories", var"pem_gain"=var"pem_gain", var"optimizer"=var"optimizer", var"adtype"=var"adtype", var"sensealg"=var"sensealg", var"optimizer_abstol"=var"optimizer_abstol", var"optimizer_maxiters"=var"optimizer_maxiters", var"optimizer_maxtime"=var"optimizer_maxtime", var"optimizer_verbose"=var"optimizer_verbose", var"diagnostics"=var"diagnostics", var"results_path"=var"results_path")
 end
 

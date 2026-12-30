@@ -152,9 +152,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type QuarterTruckSciML.TestQuarterTruckConfigurableFullSin
+  # Subcomponent model of type QuarterTruckSciMLDemo.TestQuarterTruckConfigurableFullSin
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = QuarterTruckSciML.TestQuarterTruckConfigurableFullSin(; amplitude=amplitude, frequency=frequency, tire_k3=tire_k3, tire_compression_only=tire_compression_only, friction_Fc=friction_Fc, friction_v0=friction_v0, seat_driver_n=seat_driver_n, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = QuarterTruckSciMLDemo.TestQuarterTruckConfigurableFullSin(; amplitude=amplitude, frequency=frequency, tire_k3=tire_k3, tire_compression_only=tire_compression_only, friction_Fc=friction_Fc, friction_v0=friction_v0, seat_driver_n=seat_driver_n, __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -220,7 +220,7 @@ export QuarterTruckReferenceTransient__System
   var"friction_v0"::Float64 = 0.1
   var"seat_driver_n"::Float64 = 0.5
   # Nonlinear ground-truth quarter truck with tire cubic (compression-only), tire-body Coulomb friction, AND seat-driver viscoelastic damping all active. Sin road excitation — used to generate training data.
-  var"model"::Union{Nothing, System} = QuarterTruckSciML.TestQuarterTruckConfigurableFullSin(; name=:TestQuarterTruckConfigurableFullSin)
+  var"model"::Union{Nothing, System} = QuarterTruckSciMLDemo.TestQuarterTruckConfigurableFullSin(; name=:TestQuarterTruckConfigurableFullSin)
   __system::System = QuarterTruckReferenceTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs", var"amplitude"=var"amplitude", var"frequency"=var"frequency", var"tire_k3"=var"tire_k3", var"tire_compression_only"=var"tire_compression_only", var"friction_Fc"=var"friction_Fc", var"friction_v0"=var"friction_v0", var"seat_driver_n"=var"seat_driver_n")
 end
 

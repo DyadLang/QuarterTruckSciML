@@ -53,9 +53,9 @@ Test harness for ISO8608Road.
   __constants = Any[]
 
   ### Components
-  # Subcomponent road of type QuarterTruckSciML.ISO8608Road
+  # Subcomponent road of type QuarterTruckSciMLDemo.ISO8608Road
   __sub_road_overrides = __pop_subcomponent_overrides!(__overrides, "road")
-  push!(__systems, @named road = QuarterTruckSciML.ISO8608Road(; roughness=0.000016, speed=13.89, start_time=Float64(0.0), __overrides = __sub_road_overrides))
+  push!(__systems, @named road = QuarterTruckSciMLDemo.ISO8608Road(; roughness=0.000016, speed=13.89, start_time=Float64(0.0), __overrides = __sub_road_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
