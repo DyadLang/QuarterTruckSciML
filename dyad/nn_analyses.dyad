@@ -29,9 +29,11 @@ analysis TruckFullNNTrainingAnalysis
     depvars_names = ["model.tire.s", "model.driver.s", "model.driver.a"],
     stop = 5.0,
     alg = ODEAlg.Tsit5(),
+    abstol = 1e-4,
+    reltol = 1e-4,
     calibration_alg = DyadModelOptimizer.CalibrationAlg.SingleShooting(),
     optimizer = DyadModelOptimizer.OptimizerAlg.Adam(),
-    # ForwardDiff is faster for this small 68-parameter network on RC2.
+    # Enzyme's gradient is wrong here before DiffEqBase 7.22 (Dyad 3.6 ships 7.21.6).
     adtype = DyadModelOptimizer.ADChoice.ForwardDiff(),
     optimizer_maxiters = 5000,
     learning_rate = 1e-3,
@@ -49,6 +51,8 @@ analysis TruckFullNNTrainingAnalysisLBFGS
     depvars_names = ["model.tire.s", "model.driver.s", "model.driver.a"],
     stop = 5.0,
     alg = ODEAlg.Tsit5(),
+    abstol = 1e-4,
+    reltol = 1e-4,
     calibration_alg = DyadModelOptimizer.CalibrationAlg.SingleShooting(),
     optimizer = DyadModelOptimizer.OptimizerAlg.LBFGS(),
     adtype = DyadModelOptimizer.ADChoice.ForwardDiff(),
