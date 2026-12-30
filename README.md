@@ -142,8 +142,9 @@ QUARTERTRUCK_WEIGHTS="$PWD/trial/lbfgs_candidate.csv" QUARTERTRUCK_VALIDATION_OU
 A completed budget can produce a finite candidate with `MaxIters`. Inspect `trial/diagnostics.txt`.
 The candidate filename distinguishes it from accepted weights. Check all outputs on the same road.
 The exact candidate used for the presentation is in `runs/lbfgs_candidate.csv`.
-The [technical notes](docs/notes.md) explain the trade-off. To recompute the saved metrics, run
-`python3 scripts/score_runs.py`. The [slides](deck/deck.pdf) and [offline presentation](deck/deck.html)
+The [technical notes](docs/notes.md) explain the trade-off. Check the saved results without retraining or changing files with
+`julia +dyad-3.6.0 --project=. test/score_runs.jl`. To regenerate the derived CSVs and metrics, run
+`julia +dyad-3.6.0 --project=. scripts/score_runs.jl`. The [slides](deck/deck.pdf) and [offline presentation](deck/deck.html)
 use these saved runs. Download the HTML before opening it.
 
 ### Earlier validation
