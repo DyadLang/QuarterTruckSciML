@@ -83,10 +83,10 @@ component ScaledNeuralNetworkBlock
   nn = DyadModelDiscovery.NeuralNetworkBlock(n_input = n_input, n_output = n_output, chain = chain) {
     "Dyad": {"placement": {"diagram": {"x1": 1300, "y1": 450, "x2": 1500, "y2": 650}}}
   }
-  mux = QuarterTruckSciML.Mux3() {
+  mux = QuarterTruckSciMLDemo.Mux3() {
     "Dyad": {"placement": {"diagram": {"x1": 950, "y1": 450, "x2": 1150, "y2": 650}}}
   }
-  demux = QuarterTruckSciML.Demux3() {
+  demux = QuarterTruckSciMLDemo.Demux3() {
     "Dyad": {"placement": {"diagram": {"x1": 1650, "y1": 450, "x2": 1850, "y2": 650}}}
   }
   # --- Input normalization blocks ---
@@ -135,7 +135,7 @@ component ScaledNeuralNetworkBlock
   structural parameter n_output::Integer = 3
   structural parameter nn_depth::Integer = 1
   structural parameter nn_width::Integer = 5
-  structural parameter chain::Native = QuarterTruckSciML.simple_chains_feed_forward(n_input, n_output, depth = nn_depth, width = nn_width, activation = Lux.tanh)
+  structural parameter chain::Native = QuarterTruckSciMLDemo.simple_chains_feed_forward(n_input, n_output, depth = nn_depth, width = nn_width, activation = Lux.tanh)
 relations
   # Input normalization -> mux -> NN
   connect(in_tire, norm_tire.u1) {

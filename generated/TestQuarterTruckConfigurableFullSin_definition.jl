@@ -95,9 +95,9 @@ Nonlinear ground-truth quarter truck with tire cubic (compression-only), tire-bo
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type QuarterTruckSciML.QuarterTruckConfigurable
+  # Subcomponent model of type QuarterTruckSciMLDemo.QuarterTruckConfigurable
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = QuarterTruckSciML.QuarterTruckConfigurable(; tire_k3=tire_k3, tire_compression_only=tire_compression_only, friction_Fc=friction_Fc, friction_v0=friction_v0, seat_driver_n=seat_driver_n, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = QuarterTruckSciMLDemo.QuarterTruckConfigurable(; tire_k3=tire_k3, tire_compression_only=tire_compression_only, friction_Fc=friction_Fc, friction_v0=friction_v0, seat_driver_n=seat_driver_n, __overrides = __sub_model_overrides))
   # Subcomponent sin_signal of type BlockComponents.Sources.Sine
   __sub_sin_signal_overrides = __pop_subcomponent_overrides!(__overrides, "sin_signal")
   push!(__systems, @named sin_signal = BlockComponents.Sources.Sine(; amplitude=amplitude, frequency=frequency, start_time=0.1, __overrides = __sub_sin_signal_overrides))

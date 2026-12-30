@@ -22,7 +22,7 @@ metadata {
         "attrs": {}
       }
     ],
-    "icons": {"default": "dyad://QuarterTruckSciML/Mux_3.svg"},
+    "icons": {"default": "dyad://QuarterTruckSciMLDemo/Mux_3.svg"},
     "path": {},
     "doc": {"behavior": true},
     "deprecated": null

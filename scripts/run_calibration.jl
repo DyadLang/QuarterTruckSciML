@@ -7,7 +7,7 @@ and prints a side-by-side comparison of the nominal harness defaults, the
 ground-truth perturbed values, and what the optimizer recovered.
 =#
 
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 include("result_checks.jl")
 using DyadInterface
 using Printf
@@ -28,7 +28,7 @@ const PARAMS  = ["model.body_m", "model.tire_to_body_c",
 # The generated `QuarterTruckCalibrationAnalysis(; kwargs...)` shorthand already
 # calls `run_analysis(QuarterTruckCalibrationAnalysisSpec(; kwargs...))`, so we
 # get the solution back directly.
-result = QuarterTruckSciML.QuarterTruckCalibrationAnalysis(; name=:cal)
+result = QuarterTruckSciMLDemo.QuarterTruckCalibrationAnalysis(; name=:cal)
 @info "Calibration optimizer result" retcode=result.r.retcode objective=result.r.original.objective stats=result.r.original.stats
 report_optimizer(stdout, result.r)
 check_calibration(result.r)

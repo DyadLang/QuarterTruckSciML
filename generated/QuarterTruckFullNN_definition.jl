@@ -72,7 +72,7 @@ Each input is normalized and each output scaled by its own `f_scale`.
   haskey(__overrides, "chain") && (chain = pop!(__overrides, "chain"))
 
   ### Deferred keyword defaults (defaults referencing other keyword arguments)
-  isnothing(chain) && (chain = QuarterTruckSciML.simple_chains_feed_forward(n_input, n_output; depth=nn_depth, width=nn_width, activation=Lux.tanh))
+  isnothing(chain) && (chain = QuarterTruckSciMLDemo.simple_chains_feed_forward(n_input, n_output; depth=nn_depth, width=nn_width, activation=Lux.tanh))
 
   ### Structural Parameters (functions)
 
@@ -134,22 +134,22 @@ Each input is normalized and each output scaled by its own `f_scale`.
   # Subcomponent driver of type TranslationalComponents.Components.Mass
   __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
   push!(__systems, @named driver = TranslationalComponents.Components.Mass(; m=Float64(75.0), L=Float64(0.0), g=9.81, theta=1.5708, __overrides = __sub_driver_overrides))
-  # Subcomponent tire_to_road of type QuarterTruckSciML.TireWithExternalResidual
+  # Subcomponent tire_to_road of type QuarterTruckSciMLDemo.TireWithExternalResidual
   __sub_tire_to_road_overrides = __pop_subcomponent_overrides!(__overrides, "tire_to_road")
-  push!(__systems, @named tire_to_road = QuarterTruckSciML.TireWithExternalResidual(; k1=Float64(200000.0), d=Float64(50.0), s_rel0=s_rel0_tire, __overrides = __sub_tire_to_road_overrides))
+  push!(__systems, @named tire_to_road = QuarterTruckSciMLDemo.TireWithExternalResidual(; k1=Float64(200000.0), d=Float64(50.0), s_rel0=s_rel0_tire, __overrides = __sub_tire_to_road_overrides))
   __dyad_bind_final!(__bindings, tire_to_road, Symbol[], :s_rel0, s_rel0_tire)
   # Subcomponent tire_to_body of type TranslationalComponents.Components.SpringDamper
   __sub_tire_to_body_overrides = __pop_subcomponent_overrides!(__overrides, "tire_to_body")
   push!(__systems, @named tire_to_body = TranslationalComponents.Components.SpringDamper(; c=Float64(20000.0), d=Float64(1500.0), s_rel0=Float64(1.0), __overrides = __sub_tire_to_body_overrides))
-  # Subcomponent friction_tb of type QuarterTruckSciML.PureExternalForce
+  # Subcomponent friction_tb of type QuarterTruckSciMLDemo.PureExternalForce
   __sub_friction_tb_overrides = __pop_subcomponent_overrides!(__overrides, "friction_tb")
-  push!(__systems, @named friction_tb = QuarterTruckSciML.PureExternalForce(; __overrides = __sub_friction_tb_overrides))
+  push!(__systems, @named friction_tb = QuarterTruckSciMLDemo.PureExternalForce(; __overrides = __sub_friction_tb_overrides))
   # Subcomponent body_to_seat of type TranslationalComponents.Components.SpringDamper
   __sub_body_to_seat_overrides = __pop_subcomponent_overrides!(__overrides, "body_to_seat")
   push!(__systems, @named body_to_seat = TranslationalComponents.Components.SpringDamper(; c=Float64(15000.0), d=Float64(800.0), s_rel0=0.2, __overrides = __sub_body_to_seat_overrides))
-  # Subcomponent seat_to_driver of type QuarterTruckSciML.SpringDamperWithExternalResidual
+  # Subcomponent seat_to_driver of type QuarterTruckSciMLDemo.SpringDamperWithExternalResidual
   __sub_seat_to_driver_overrides = __pop_subcomponent_overrides!(__overrides, "seat_to_driver")
-  push!(__systems, @named seat_to_driver = QuarterTruckSciML.SpringDamperWithExternalResidual(; k=Float64(10000.0), d=Float64(500.0), s_rel0=s_rel0_seat, __overrides = __sub_seat_to_driver_overrides))
+  push!(__systems, @named seat_to_driver = QuarterTruckSciMLDemo.SpringDamperWithExternalResidual(; k=Float64(10000.0), d=Float64(500.0), s_rel0=s_rel0_seat, __overrides = __sub_seat_to_driver_overrides))
   __dyad_bind_final!(__bindings, seat_to_driver, Symbol[], :s_rel0, s_rel0_seat)
   # Subcomponent road of type TranslationalComponents.Sources.Position
   __sub_road_overrides = __pop_subcomponent_overrides!(__overrides, "road")
@@ -157,9 +157,9 @@ Each input is normalized and each output scaled by its own `f_scale`.
   # Subcomponent road_fixed of type TranslationalComponents.Components.Fixed
   __sub_road_fixed_overrides = __pop_subcomponent_overrides!(__overrides, "road_fixed")
   push!(__systems, @named road_fixed = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = __sub_road_fixed_overrides))
-  # Subcomponent scaled_nn of type QuarterTruckSciML.ScaledNeuralNetworkBlock
+  # Subcomponent scaled_nn of type QuarterTruckSciMLDemo.ScaledNeuralNetworkBlock
   __sub_scaled_nn_overrides = __pop_subcomponent_overrides!(__overrides, "scaled_nn")
-  push!(__systems, @named scaled_nn = QuarterTruckSciML.ScaledNeuralNetworkBlock(; n_input=n_input, n_output=n_output, chain=chain, s_rel0_tire=s_rel0_tire, s_scale_tire=s_scale_tire, v_friction_scale=v_friction_scale, v_seat_scale=v_seat_scale, f_scale_tire=f_scale_tire, f_scale_friction=f_scale_friction, d_seat=Float64(500.0), __overrides = __sub_scaled_nn_overrides))
+  push!(__systems, @named scaled_nn = QuarterTruckSciMLDemo.ScaledNeuralNetworkBlock(; n_input=n_input, n_output=n_output, chain=chain, s_rel0_tire=s_rel0_tire, s_scale_tire=s_scale_tire, v_friction_scale=v_friction_scale, v_seat_scale=v_seat_scale, f_scale_tire=f_scale_tire, f_scale_friction=f_scale_friction, d_seat=Float64(500.0), __overrides = __sub_scaled_nn_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

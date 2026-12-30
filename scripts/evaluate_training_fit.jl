@@ -1,6 +1,6 @@
 # Independently replay exported weights against every committed training sample.
 # Usage: julia --project scripts/evaluate_training_fit.jl /path/to/weights.csv
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 using DyadInterface
 using ModelingToolkit: SymbolicT, toggle_namespacing
 using CSV, DataFrames, Statistics, Printf
@@ -12,7 +12,7 @@ weights = Float64.(collect(weights_table[1, :]))
 all(isfinite, weights) || error("Nonfinite NN weights")
 data = CSV.read(joinpath(@__DIR__, "..", "assets", "data", "truck_sin_full_train.csv"), DataFrame)
 
-harness = QuarterTruckSciML.TestQuarterTruckFullNNSin(; name=:h)
+harness = QuarterTruckSciMLDemo.TestQuarterTruckFullNNSin(; name=:h)
 overrides = Dict{SymbolicT, SymbolicT}(
     toggle_namespacing(harness, false).model.scaled_nn.nn.p => weights)
 started = time()

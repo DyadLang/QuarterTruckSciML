@@ -1,4 +1,4 @@
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 using Test
 using ModelingToolkit
 using OrdinaryDiffEqDefault
@@ -8,10 +8,10 @@ using CSV, DataFrames
 include("../generated/tests.jl")
 
 # Demo-specific end-to-end smoke tests.
-@testset "QuarterTruckSciML demo smoke tests" begin
+@testset "QuarterTruckSciMLDemo demo smoke tests" begin
 
     @testset "ISO 8608 helpers" begin
-        amps = QuarterTruckSciML.iso8608_amplitudes(50, 0.3, 30.0, 1e-6)
+        amps = QuarterTruckSciMLDemo.iso8608_amplitudes(50, 0.3, 30.0, 1e-6)
         @test length(amps) == 50
         @test all(>(0), amps)
         @test issorted(amps; rev=true)  # log-spaced PSD → larger amp at lower freq
@@ -19,9 +19,9 @@ include("../generated/tests.jl")
 
     @testset "Linear/Nonlinear/FullNN ISOA harnesses simulate" begin
         for (name, harness) in [
-                ("linear",    QuarterTruckSciML.TestQuarterTruckLinearISOA(;    name=:h)),
-                ("nonlinear", QuarterTruckSciML.TestQuarterTruckNonlinearISOA(; name=:h)),
-                ("nn",        QuarterTruckSciML.TestQuarterTruckFullNNISOA(;    name=:h)),
+                ("linear",    QuarterTruckSciMLDemo.TestQuarterTruckLinearISOA(;    name=:h)),
+                ("nonlinear", QuarterTruckSciMLDemo.TestQuarterTruckNonlinearISOA(; name=:h)),
+                ("nn",        QuarterTruckSciMLDemo.TestQuarterTruckFullNNISOA(;    name=:h)),
             ]
             sys = mtkcompile(harness)
             prob = ODEProblem(sys, [], (0.0, 1.0); fully_determined=true)
@@ -39,8 +39,8 @@ include("../generated/tests.jl")
         @test length(weights_flat) == 68    # matches the QuarterTruckFullNN architecture
 
         # Simulate truth + NN with trained weights at low resolution.
-        sys_gt = mtkcompile(QuarterTruckSciML.TestQuarterTruckNonlinearISOA(; name=:h))
-        sys_nn = mtkcompile(QuarterTruckSciML.TestQuarterTruckFullNNISOA(; name=:h))
+        sys_gt = mtkcompile(QuarterTruckSciMLDemo.TestQuarterTruckNonlinearISOA(; name=:h))
+        sys_nn = mtkcompile(QuarterTruckSciMLDemo.TestQuarterTruckFullNNISOA(; name=:h))
 
         prob_gt   = ODEProblem(sys_gt, [], (0.0, 2.0); fully_determined=true)
         prob_nn   = ODEProblem(sys_nn, [sys_nn.model.scaled_nn.nn.p => weights_flat],
@@ -60,14 +60,14 @@ include("../generated/tests.jl")
 end
 
 @testset "Calibration/training analyses construct through the Dyad pipeline" begin
-    @test QuarterTruckSciML.QuarterTruckCalibrationAnalysis__Spec().__system isa ModelingToolkit.System
-    @test QuarterTruckSciML.TruckFullNNTrainingAnalysis__Spec().__system isa ModelingToolkit.System
-    @test QuarterTruckSciML.TruckFullNNTrainingAnalysisLBFGS__Spec().__system isa ModelingToolkit.System
+    @test QuarterTruckSciMLDemo.QuarterTruckCalibrationAnalysis__Spec().__system isa ModelingToolkit.System
+    @test QuarterTruckSciMLDemo.TruckFullNNTrainingAnalysis__Spec().__system isa ModelingToolkit.System
+    @test QuarterTruckSciMLDemo.TruckFullNNTrainingAnalysisLBFGS__Spec().__system isa ModelingToolkit.System
 end
 
 @testset "Physical calibration converges and recovers the synthetic truth" begin
-    result = QuarterTruckSciML.QuarterTruckCalibrationAnalysis()
-    @test QuarterTruckSciML.DyadInterface.SciMLBase.successful_retcode(result.r.retcode)
+    result = QuarterTruckSciMLDemo.QuarterTruckCalibrationAnalysis()
+    @test QuarterTruckSciMLDemo.DyadInterface.SciMLBase.successful_retcode(result.r.retcode)
     @test all(isfinite, result.r.u)
     truth = [315.0, 22000.0, 1800.0, 750.0]
     @test maximum(abs.((collect(result.r.u) .- truth) ./ truth)) < 1e-3
@@ -77,3 +77,4 @@ end
 end
 
 include("result_checks.jl")
+include("score_runs.jl")

@@ -6,7 +6,7 @@
 
 using DyadInterface
 using DyadModelDiscovery: AbstractNNTrainingAnalysisSpec, NNTrainingAnalysisSpec
-@component function TruckFullNNTrainingAnalysis__System(; name = nothing, var"alg"=ODEAlg.Tsit5(), var"start"=0, var"stop"=5.0, var"abstol"=0.0001, var"reltol"=0.0001, var"saveat"=0, var"dtmax"=0, var"data"=DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/truck_sin_full_train.csv"; independent_var="timestamp", dependent_vars=["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"]), var"depvars_names"=["model.tire.s", "model.driver.s", "model.driver.a"], var"loss_func"=DyadModelOptimizer.LossFunc.L2Loss(), var"calibration_alg"=DyadModelOptimizer.CalibrationAlg.SingleShooting(), var"multiple_shooting_trajectories"=0, var"pem_gain"=0, var"optimizer"=DyadModelOptimizer.OptimizerAlg.Adam(), var"adtype"=DyadModelOptimizer.ADChoice.ForwardDiff(), var"optimizer_maxiters"=5000, var"optimizer_maxtime"=0, var"optimizer_abstol"=0.0001, var"optimizer_verbose"=false, var"diagnostics"=DyadModelOptimizer.DiagnosticsLevel.CalibrationTracking(), var"learning_rate"=0.001, var"network_component"="model.scaled_nn.nn", var"min_weight"=-Inf, var"max_weight"=Inf, var"initial_values_path"="", var"results_path"="training-results/adam_weights.csv", __overrides = Dict{String, Any}())
+@component function TruckFullNNTrainingAnalysis__System(; name = nothing, var"alg"=ODEAlg.Tsit5(), var"start"=0, var"stop"=5.0, var"abstol"=0.0001, var"reltol"=0.0001, var"saveat"=0, var"dtmax"=0, var"data"=DyadData.DyadTimeseries("dyad://QuarterTruckSciMLDemo/data/truck_sin_full_train.csv"; independent_var="timestamp", dependent_vars=["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"]), var"depvars_names"=["model.tire.s", "model.driver.s", "model.driver.a"], var"loss_func"=DyadModelOptimizer.LossFunc.L2Loss(), var"calibration_alg"=DyadModelOptimizer.CalibrationAlg.SingleShooting(), var"multiple_shooting_trajectories"=0, var"pem_gain"=0, var"optimizer"=DyadModelOptimizer.OptimizerAlg.Adam(), var"adtype"=DyadModelOptimizer.ADChoice.ForwardDiff(), var"optimizer_maxiters"=5000, var"optimizer_maxtime"=0, var"optimizer_abstol"=0.0001, var"optimizer_verbose"=false, var"diagnostics"=DyadModelOptimizer.DiagnosticsLevel.CalibrationTracking(), var"learning_rate"=0.001, var"network_component"="model.scaled_nn.nn", var"min_weight"=-Inf, var"max_weight"=Inf, var"initial_values_path"="", var"results_path"="training-results/adam_weights.csv", __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -153,9 +153,9 @@ using DyadModelDiscovery: AbstractNNTrainingAnalysisSpec, NNTrainingAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type QuarterTruckSciML.TestQuarterTruckFullNNSin
+  # Subcomponent model of type QuarterTruckSciMLDemo.TestQuarterTruckFullNNSin
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = QuarterTruckSciML.TestQuarterTruckFullNNSin(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = QuarterTruckSciMLDemo.TestQuarterTruckFullNNSin(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -184,7 +184,7 @@ export TruckFullNNTrainingAnalysis__System
   var"reltol"::Float64 = 0.0001
   var"saveat"::Float64 = 0
   var"dtmax"::Float64 = 0
-  var"data"::DyadData.DyadTimeseries = DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/truck_sin_full_train.csv"; independent_var="timestamp", dependent_vars=["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"])
+  var"data"::DyadData.DyadTimeseries = DyadData.DyadTimeseries("dyad://QuarterTruckSciMLDemo/data/truck_sin_full_train.csv"; independent_var="timestamp", dependent_vars=["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"])
   var"depvars_names"::Array{String, 1} = ["model.tire.s", "model.driver.s", "model.driver.a"]
   var"loss_func"::DyadModelOptimizer.LossFunc.Type = DyadModelOptimizer.LossFunc.L2Loss()
   var"calibration_alg"::DyadModelOptimizer.CalibrationAlg.Type = DyadModelOptimizer.CalibrationAlg.SingleShooting()
@@ -204,7 +204,7 @@ export TruckFullNNTrainingAnalysis__System
   var"initial_values_path"::String = ""
   var"results_path"::String = "training-results/adam_weights.csv"
   # Training harness: full 3-nonlinearity gray-box truck driven by the same sin as the ground-truth. The NN learns all three nonlinear residual forces jointly.
-  var"model"::Union{Nothing, System} = QuarterTruckSciML.TestQuarterTruckFullNNSin(; name=:TestQuarterTruckFullNNSin)
+  var"model"::Union{Nothing, System} = QuarterTruckSciMLDemo.TestQuarterTruckFullNNSin(; name=:TestQuarterTruckFullNNSin)
   __system::System = TruckFullNNTrainingAnalysis__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"data"=var"data", var"depvars_names"=var"depvars_names", var"loss_func"=var"loss_func", var"calibration_alg"=var"calibration_alg", var"multiple_shooting_trajectories"=var"multiple_shooting_trajectories", var"pem_gain"=var"pem_gain", var"optimizer"=var"optimizer", var"adtype"=var"adtype", var"optimizer_maxiters"=var"optimizer_maxiters", var"optimizer_maxtime"=var"optimizer_maxtime", var"optimizer_abstol"=var"optimizer_abstol", var"optimizer_verbose"=var"optimizer_verbose", var"diagnostics"=var"diagnostics", var"learning_rate"=var"learning_rate", var"network_component"=var"network_component", var"min_weight"=var"min_weight", var"max_weight"=var"max_weight", var"initial_values_path"=var"initial_values_path", var"results_path"=var"results_path")
 end
 

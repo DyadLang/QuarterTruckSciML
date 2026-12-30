@@ -68,7 +68,7 @@ Neural network that supplies the truck's missing forces: three raw physics signa
   haskey(__overrides, "chain") && (chain = pop!(__overrides, "chain"))
 
   ### Deferred keyword defaults (defaults referencing other keyword arguments)
-  isnothing(chain) && (chain = QuarterTruckSciML.simple_chains_feed_forward(n_input, n_output; depth=nn_depth, width=nn_width, activation=Lux.tanh))
+  isnothing(chain) && (chain = QuarterTruckSciMLDemo.simple_chains_feed_forward(n_input, n_output; depth=nn_depth, width=nn_width, activation=Lux.tanh))
 
   ### Structural Parameters (functions)
 
@@ -126,12 +126,12 @@ Neural network that supplies the truck's missing forces: three raw physics signa
   # Subcomponent nn of type DyadModelDiscovery.NeuralNetworkBlock
   __sub_nn_overrides = __pop_subcomponent_overrides!(__overrides, "nn")
   push!(__systems, @named nn = DyadModelDiscovery.NeuralNetworkBlock(; n_input=n_input, n_output=n_output, chain=chain, __symbol_overrides(__sub_nn_overrides)...))
-  # Subcomponent mux of type QuarterTruckSciML.Mux3
+  # Subcomponent mux of type QuarterTruckSciMLDemo.Mux3
   __sub_mux_overrides = __pop_subcomponent_overrides!(__overrides, "mux")
-  push!(__systems, @named mux = QuarterTruckSciML.Mux3(; __overrides = __sub_mux_overrides))
-  # Subcomponent demux of type QuarterTruckSciML.Demux3
+  push!(__systems, @named mux = QuarterTruckSciMLDemo.Mux3(; __overrides = __sub_mux_overrides))
+  # Subcomponent demux of type QuarterTruckSciMLDemo.Demux3
   __sub_demux_overrides = __pop_subcomponent_overrides!(__overrides, "demux")
-  push!(__systems, @named demux = QuarterTruckSciML.Demux3(; __overrides = __sub_demux_overrides))
+  push!(__systems, @named demux = QuarterTruckSciMLDemo.Demux3(; __overrides = __sub_demux_overrides))
   # Subcomponent s_rel0_src of type BlockComponents.Sources.Constant
   __sub_s_rel0_src_overrides = __pop_subcomponent_overrides!(__overrides, "s_rel0_src")
   push!(__systems, @named s_rel0_src = BlockComponents.Sources.Constant(; k=s_rel0_tire, __overrides = __sub_s_rel0_src_overrides))

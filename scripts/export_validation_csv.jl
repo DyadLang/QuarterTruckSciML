@@ -7,7 +7,7 @@ plus all three observables (tire.s, driver.s, driver.a) for the linear model,
 the nonlinear ground truth, and the NN-augmented gray-box.
 =#
 
-using QuarterTruckSciML
+using QuarterTruckSciMLDemo
 include("result_checks.jl")
 import DyadInterface
 using DyadInterface: TransientAnalysis, artifacts, ODEAlg
@@ -47,13 +47,13 @@ function run_transient(harness; nn_weights=nothing, tspan=(0.0, 10.0), saveat=0.
 end
 
 @info "Simulating linear baseline on ISO 8608 Class A"
-res_lin, sol_lin = run_transient(QuarterTruckSciML.TestQuarterTruckLinearISOA(; name=:h))
+res_lin, sol_lin = run_transient(QuarterTruckSciMLDemo.TestQuarterTruckLinearISOA(; name=:h))
 
 @info "Simulating nonlinear ground truth on ISO 8608 Class A"
-res_gt, sol_gt   = run_transient(QuarterTruckSciML.TestQuarterTruckNonlinearISOA(; name=:h))
+res_gt, sol_gt   = run_transient(QuarterTruckSciMLDemo.TestQuarterTruckNonlinearISOA(; name=:h))
 
 @info "Simulating full-NN gray-box on ISO 8608 Class A"
-res_nn, sol_nn   = run_transient(QuarterTruckSciML.TestQuarterTruckFullNNISOA(; name=:h);
+res_nn, sol_nn   = run_transient(QuarterTruckSciMLDemo.TestQuarterTruckFullNNISOA(; name=:h);
                                  nn_weights=weights_flat)
 
 # All three harnesses share the same ISO 8608 road, so pull the road trace

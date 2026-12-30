@@ -35,13 +35,13 @@ component QuarterTruckFullNN
   seat_to_driver = SpringDamperWithExternalResidual(k = 10e3, d = 500.0, final s_rel0 = s_rel0_seat) {^seat_to_driver}
   road = TranslationalComponents.Sources.Position(ref_type = TranslationalComponents.Sources.ReferenceType.Filtered(f_crit = 100.0)) {^road}
   road_fixed = TranslationalComponents.Components.Fixed(s0 = 0.0) {^road_fixed}
-  scaled_nn = QuarterTruckSciML.ScaledNeuralNetworkBlock(n_input = n_input, n_output = n_output, chain = chain, s_rel0_tire = s_rel0_tire, s_scale_tire = s_scale_tire, v_friction_scale = v_friction_scale, v_seat_scale = v_seat_scale, f_scale_tire = f_scale_tire, f_scale_friction = f_scale_friction, d_seat = 500.0) {^scaled_nn}
+  scaled_nn = QuarterTruckSciMLDemo.ScaledNeuralNetworkBlock(n_input = n_input, n_output = n_output, chain = chain, s_rel0_tire = s_rel0_tire, s_scale_tire = s_scale_tire, v_friction_scale = v_friction_scale, v_seat_scale = v_seat_scale, f_scale_tire = f_scale_tire, f_scale_friction = f_scale_friction, d_seat = 500.0) {^scaled_nn}
   s_rel = Dyad.RealInput() {^s_rel}
   structural parameter n_input::Integer = 3
   structural parameter n_output::Integer = 3
   structural parameter nn_depth::Integer = 1
   structural parameter nn_width::Integer = 5
-  structural parameter chain::Native = QuarterTruckSciML.simple_chains_feed_forward(n_input, n_output, depth = nn_depth, width = nn_width, activation = Lux.tanh)
+  structural parameter chain::Native = QuarterTruckSciMLDemo.simple_chains_feed_forward(n_input, n_output, depth = nn_depth, width = nn_width, activation = Lux.tanh)
   "Tire unstretched length [m]"
   parameter s_rel0_tire::Distance = 0.2
   "Seat-driver unstretched length [m]"

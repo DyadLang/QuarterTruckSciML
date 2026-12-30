@@ -17,7 +17,7 @@ end
 
 include("test_internals.jl")
 
-@testset "`QuarterTruckSciML`" begin
+@testset "`QuarterTruckSciMLDemo`" begin
 include("ConfigurableTireSpringDamper_test.jl")
 include("CoulombFriction_test.jl")
 include("Demux3_test.jl")

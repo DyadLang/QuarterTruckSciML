@@ -70,9 +70,9 @@ Training harness: full 3-nonlinearity gray-box truck driven by the same sin as t
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type QuarterTruckSciML.QuarterTruckFullNN
+  # Subcomponent model of type QuarterTruckSciMLDemo.QuarterTruckFullNN
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = QuarterTruckSciML.QuarterTruckFullNN(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = QuarterTruckSciMLDemo.QuarterTruckFullNN(; __overrides = __sub_model_overrides))
   # Subcomponent sin_signal of type BlockComponents.Sources.Sine
   __sub_sin_signal_overrides = __pop_subcomponent_overrides!(__overrides, "sin_signal")
   push!(__systems, @named sin_signal = BlockComponents.Sources.Sine(; amplitude=amplitude, frequency=frequency, start_time=0.1, __overrides = __sub_sin_signal_overrides))

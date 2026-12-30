@@ -28,7 +28,7 @@ suspension damping, and friction force.
 !!! note
     This is a heavy SciML demo. The model diagram below renders from a snapshot,
     but the training and calibration runs are not executed in the documentation
-    build. Run them from the `QuarterTruckSciML` project.
+    build. Run them from the `QuarterTruckSciMLDemo` project.
 
 ## The model
 
@@ -37,7 +37,7 @@ suspension elements, an ISO 8608 road source, and a neural-network learning
 block:
 
 ```@dyadviewer
-entity = "QuarterTruckSciML.QuarterTruckFullNN"
+entity = "QuarterTruckSciMLDemo.QuarterTruckFullNN"
 default = "diagram"
 height = "480px"
 ```

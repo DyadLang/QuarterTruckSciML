@@ -19,7 +19,7 @@ end
 
 import BlockComponents
 let api = isdefined(BlockComponents, :__dyad_constructor_api) ? BlockComponents.__dyad_constructor_api : 1
-  api == 2 || error("BlockComponents was generated with Dyad constructor API version $api, but QuarterTruckSciML requires version 2 (the `__overrides` dict override channel). Regenerate BlockComponents with the same Dyad compiler that generated QuarterTruckSciML.")
+  api == 2 || error("BlockComponents was generated with Dyad constructor API version $api, but QuarterTruckSciMLDemo requires version 2 (the `__overrides` dict override channel). Regenerate BlockComponents with the same Dyad compiler that generated QuarterTruckSciMLDemo.")
 end
 import DyadData
 import DyadInterface
@@ -27,15 +27,15 @@ import DyadModelDiscovery
 import DyadModelOptimizer
 import RotationalComponents
 let api = isdefined(RotationalComponents, :__dyad_constructor_api) ? RotationalComponents.__dyad_constructor_api : 1
-  api == 2 || error("RotationalComponents was generated with Dyad constructor API version $api, but QuarterTruckSciML requires version 2 (the `__overrides` dict override channel). Regenerate RotationalComponents with the same Dyad compiler that generated QuarterTruckSciML.")
+  api == 2 || error("RotationalComponents was generated with Dyad constructor API version $api, but QuarterTruckSciMLDemo requires version 2 (the `__overrides` dict override channel). Regenerate RotationalComponents with the same Dyad compiler that generated QuarterTruckSciMLDemo.")
 end
 import ThermalComponents
 let api = isdefined(ThermalComponents, :__dyad_constructor_api) ? ThermalComponents.__dyad_constructor_api : 1
-  api == 2 || error("ThermalComponents was generated with Dyad constructor API version $api, but QuarterTruckSciML requires version 2 (the `__overrides` dict override channel). Regenerate ThermalComponents with the same Dyad compiler that generated QuarterTruckSciML.")
+  api == 2 || error("ThermalComponents was generated with Dyad constructor API version $api, but QuarterTruckSciMLDemo requires version 2 (the `__overrides` dict override channel). Regenerate ThermalComponents with the same Dyad compiler that generated QuarterTruckSciMLDemo.")
 end
 import TranslationalComponents
 let api = isdefined(TranslationalComponents, :__dyad_constructor_api) ? TranslationalComponents.__dyad_constructor_api : 1
-  api == 2 || error("TranslationalComponents was generated with Dyad constructor API version $api, but QuarterTruckSciML requires version 2 (the `__overrides` dict override channel). Regenerate TranslationalComponents with the same Dyad compiler that generated QuarterTruckSciML.")
+  api == 2 || error("TranslationalComponents was generated with Dyad constructor API version $api, but QuarterTruckSciMLDemo requires version 2 (the `__overrides` dict override channel). Regenerate TranslationalComponents with the same Dyad compiler that generated QuarterTruckSciMLDemo.")
 end
 @doc Markdown.doc"""
 This connector represents an electrical pin with voltage and current as the potential and flow variables, respectively.

@@ -1,0 +1,6 @@
+optimization_retcode=MaxIters objective=0.2909558499871637 stats=SciMLBase.OptimizationStats(200, 32.38116812705994, 227, 201, 0) likely_wrong=false
+stopped_by=(x_converged = false, f_converged = false, g_converged = false, f_limit_reached = false, g_limit_reached = false, h_limit_reached = false, time_limit = false, callback = false, f_increased = false, ls_failed = false, iterations = true, small_trustregion_radius = false)
+f_abschange=0.0001894057226328738
+f_abstol=1.0e-12
+g_residual=0.47804893957708705
+g_abstol=1.0e-8

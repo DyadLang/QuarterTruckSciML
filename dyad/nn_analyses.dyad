@@ -23,7 +23,7 @@ using DyadData: DyadDataset
 "Train the full 3-nonlinearity NN on sin-excited ground truth. Stage 1: Adam."
 analysis TruckFullNNTrainingAnalysis
   extends DyadModelDiscovery.NNTrainingAnalysis(
-    data = DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/truck_sin_full_train.csv",
+    data = DyadData.DyadTimeseries("dyad://QuarterTruckSciMLDemo/data/truck_sin_full_train.csv",
       independent_var = "timestamp",
       dependent_vars = ["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"]),
     depvars_names = ["model.tire.s", "model.driver.s", "model.driver.a"],
@@ -45,7 +45,7 @@ end
 "Refine the full-NN weights with LBFGS after Adam pre-training."
 analysis TruckFullNNTrainingAnalysisLBFGS
   extends DyadModelDiscovery.NNTrainingAnalysis(
-    data = DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/truck_sin_full_train.csv",
+    data = DyadData.DyadTimeseries("dyad://QuarterTruckSciMLDemo/data/truck_sin_full_train.csv",
       independent_var = "timestamp",
       dependent_vars = ["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"]),
     depvars_names = ["model.tire.s", "model.driver.s", "model.driver.a"],
