@@ -11,7 +11,7 @@
       "type": "title",
       "eyebrow": "Vehicle dynamics",
       "title": "Quarter truck suspension analysis",
-      "subtitle": "Training speed and driver acceleration on a separate road profile",
+      "subtitle": "Learning nonlinear suspension forces from motion data",
       "model": "truck",
       "presenter": "Dyad technical demonstration",
       "alt": "Mechanical suspension with a neural force model"
@@ -519,7 +519,7 @@
     {
       "type": "conclusion",
       "eyebrow": "Finding",
-      "title": "Adam reduces driver acceleration error by {{neural.reduction|1}}% on the simulated Class A road",
+      "title": "The neural network block captures how suspension nonlinearities affect driver acceleration",
       "findings": [
         {
           "value": "{{linear.rmse|4}}",
@@ -529,15 +529,15 @@
         {
           "value": "{{neural.rmse|4}}",
           "unit": "m/s²",
-          "label": "Adam root mean square error"
+          "label": "Neural model root mean square error"
         },
         {
-          "value": "{{fast.speed|1}}",
-          "unit": "×",
-          "label": "Adam speedup from iteration one to {{fast.iterations|0}}"
+          "value": "{{neural.reduction|1}}",
+          "unit": "%",
+          "label": "Reduction in acceleration error"
         }
       ],
-      "meaning": "The Adam fit more than halves acceleration error and improves position prediction. L-BFGS reduces acceleration error further but misses the gradient limit and increases position error."
+      "meaning": "On a simulated Class A road excluded from training, the neural model more than halves the linear model’s root mean square error. This test measures the combined effect of the forces. It cannot identify each force law."
     }
   ]
 }

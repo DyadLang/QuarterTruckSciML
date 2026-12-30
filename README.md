@@ -1,7 +1,7 @@
 # QuarterTruckSciMLDemo
 
-<!-- story:start sources=89f4af723263 body=c8e3f840f6fa - generated from deck/deck.json; edit that and build the deck again -->
-**Quarter truck suspension analysis.** Training speed and driver acceleration on a separate road profile.
+<!-- story:start sources=9f701c8d95b6 body=c5dff70ae71a - generated from deck/deck.json; edit that and build the deck again -->
+**Quarter truck suspension analysis.** Learning nonlinear suspension forces from motion data.
 
 ## Problem
 
@@ -17,17 +17,17 @@ The same suspension supplies the linear baseline and the nonlinear reference. Th
 
 ## Result
 
-**Adam reduces driver acceleration error by 61.3% on the simulated Class A road.**
+**The neural network block captures how suspension nonlinearities affect driver acceleration.**
 
 ![Accumulated error against time](media/readme-result.svg)
 
 | Result | Value |
 |---|---|
 | Linear root mean square error | 0.0835 m/s² |
-| Adam root mean square error | 0.0323 m/s² |
-| Adam speedup from iteration one to 300 | 10.1 × |
+| Neural model root mean square error | 0.0323 m/s² |
+| Reduction in acceleration error | 61.3 % |
 
-The Adam fit more than halves acceleration error and improves position prediction. L-BFGS reduces acceleration error further but misses the gradient limit and increases position error.
+On a simulated Class A road excluded from training, the neural model more than halves the linear model’s root mean square error. This test measures the combined effect of the forces. It cannot identify each force law.
 
 **Limits:** One simulated road, vertical motion only. Vehicle measurements and other road profiles remain untested.
 
@@ -145,7 +145,7 @@ The exact candidate used for the presentation is in `runs/lbfgs_candidate.csv`.
 The [technical notes](docs/notes.md) explain the trade-off. Check the saved results without retraining or changing files with
 `julia +dyad-3.6.0 --project=. test/score_runs.jl`. To regenerate the derived CSVs and metrics, run
 `julia +dyad-3.6.0 --project=. scripts/score_runs.jl`. The [slides](deck/deck.pdf) and [offline presentation](deck/deck.html)
-use these saved runs. Download the HTML before opening it.
+use these saved runs. Download the HTML before opening it. See the [presenter notes](deck/notes.md) for slide cues.
 
 ### Earlier validation
 
