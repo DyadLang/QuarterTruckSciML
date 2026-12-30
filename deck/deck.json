@@ -1,0 +1,543 @@
+{
+  "call": "discovery",
+  "domain": "automotive",
+  "typed_numbers": {
+    "1e-8": "Baseline solver settings and scripts/result_checks.jl",
+    "m/s²": "SI acceleration unit",
+    "0.0001": "dyad/nn_analyses.dyad"
+  },
+  "slides": [
+    {
+      "type": "title",
+      "eyebrow": "Vehicle dynamics",
+      "title": "Quarter truck suspension analysis",
+      "subtitle": "Training speed and driver acceleration on a separate road profile",
+      "model": "truck",
+      "presenter": "Dyad technical demonstration",
+      "alt": "Mechanical suspension with a neural force model"
+    },
+    {
+      "type": "replay",
+      "eyebrow": "Saved simulation",
+      "title": "A linear suspension misses part of the driver motion",
+      "scenario": "An engineer predicts driver acceleration on a smooth road. The prediction differs from a nonlinear simulation.",
+      "ask": "The goal is to halve the linear error. Watch the difference accumulate at the driver.",
+      "end": "Which forces does the linear model miss?",
+      "say": "Each sample adds squared acceleration error. The final reading gives the root mean square error over the full drive.",
+      "critical": {
+        "name": "Accumulated error",
+        "unit": "m/s²",
+        "y": "accumulated",
+        "must": "<=",
+        "limit": 0.04175470156352329,
+        "limit_label": "Half the linear error",
+        "digits": 4,
+        "ymin": 0,
+        "ymax": 0.09
+      },
+      "time": {
+        "x": "time",
+        "unit": "s",
+        "seconds": 10
+      },
+      "cases": [
+        {
+          "run": "linear",
+          "label": "Linear model",
+          "end": "Error exceeds the target"
+        }
+      ],
+      "scene": {
+        "kind": "diagram",
+        "model": "physical",
+        "part": {
+          "name": "Driver",
+          "box": [
+            91,
+            38,
+            8,
+            24
+          ]
+        }
+      }
+    },
+    {
+      "type": "problem",
+      "eyebrow": "Engineering objective",
+      "title": "Driver acceleration error on a Class A road",
+      "problem": "Linear models simplify tire stiffness, friction and seat damping. These forces affect driver acceleration. Engineers need to check whether a fit from sinusoidal motion predicts the response on a different road.",
+      "requirement": "Reduce the root mean square error in driver acceleration by at least half on the simulated Class A road.",
+      "why": [
+        {
+          "name": "Tire contact changes",
+          "say": "Tire stiffness increases with compression. The tire can also lose contact."
+        },
+        {
+          "name": "The seat transmits motion",
+          "say": "Seat damping depends on relative velocity. Errors in this force change the predicted ride response."
+        }
+      ]
+    },
+    {
+      "type": "intro",
+      "eyebrow": "Model and analyses",
+      "title": "The road input and mechanical connections stay fixed",
+      "views": [
+        {
+          "name": "Mechanical suspension",
+          "model": "physical",
+          "say": "The same suspension supplies the linear baseline and the nonlinear reference. The force laws differ."
+        },
+        {
+          "name": "Suspension with learned forces",
+          "model": "truck",
+          "say": "The network supplies force terms at the tire, suspension and seat. The masses retain their physical connections."
+        }
+      ],
+      "analyses": [
+        {
+          "name": "Training time",
+          "say": "Compare Adam on one thread over the same iteration range.",
+          "runs": [
+            "base",
+            "fast",
+            "window"
+          ]
+        },
+        {
+          "name": "Road response",
+          "say": "Compare predictions with a nonlinear simulation on a separate road.",
+          "runs": [
+            "linear",
+            "neural"
+          ]
+        },
+        {
+          "name": "L-BFGS refinement",
+          "say": "Check acceleration and position after further fitting.",
+          "runs": [
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "eyebrow": "Dyad model",
+      "title": "Force connections link the network to the suspension",
+      "model": "truck",
+      "source": "dyad/truck_full_nn.dyad",
+      "parts": [
+        {
+          "name": "Tire",
+          "box": [
+            17,
+            56,
+            10,
+            20
+          ],
+          "code": "connect(scaled_nn.out_tire, tire_to_road.f_residual) {^id28}",
+          "say": "The network corrects the tire force as the contact deflects."
+        },
+        {
+          "name": "Friction",
+          "box": [
+            37,
+            56,
+            11,
+            20
+          ],
+          "code": "connect(scaled_nn.out_friction, friction_tb.f_external) {^id29}",
+          "say": "Relative velocity between tire and body affects the friction force."
+        },
+        {
+          "name": "Seat",
+          "box": [
+            78,
+            56,
+            12,
+            20
+          ],
+          "code": "connect(scaled_nn.out_seat, seat_to_driver.f_residual) {^id30}",
+          "say": "The network corrects the damping force between seat and driver."
+        }
+      ]
+    },
+    {
+      "type": "workflow",
+      "eyebrow": "Dyad workflow",
+      "title": "Fit the forces and test them on a separate road",
+      "steps": [
+        {
+          "name": "Select signals",
+          "feature": "Dyad time series",
+          "say": "Use tire position, driver position and driver acceleration from the sinusoidal test.",
+          "do": "truck_sin_full_train.csv",
+          "image": "media/diagrams/QuarterTruckConfigurable.png",
+          "alt": "Quarter truck suspension"
+        },
+        {
+          "name": "Fit the network",
+          "feature": "Neural network training analysis",
+          "say": "Adam adjusts the network weights inside the mechanical simulation. Save the weights before refinement.",
+          "do": "TruckFullNNTrainingAnalysis",
+          "image": "media/diagrams/QuarterTruckFullNN.png",
+          "alt": "Quarter truck suspension"
+        },
+        {
+          "name": "Test the response",
+          "feature": "Transient analysis",
+          "say": "Apply the Class A road to each model. Compare the motion at identical sample times.",
+          "do": "TestQuarterTruckFullNNISOA",
+          "image": "media/diagrams/QuarterTruckFullNN.png",
+          "alt": "Quarter truck suspension"
+        },
+        {
+          "name": "Repeat on another road",
+          "feature": "Road model parameters",
+          "say": "Set the same roughness in each road model. Reuse the Adam weights and compare both acceleration and position.",
+          "do": "DenseISO8608Road",
+          "image": "media/diagrams/QuarterTruckFullNN.png",
+          "alt": "Suspension with learned forces"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "eyebrow": "Training benchmark",
+      "title": "Adam ran {{fast.speed|1}} times faster from iteration one to {{fast.iterations|0}}",
+      "chart": {
+        "title": "Time since the first reported Adam iteration",
+        "xlabel": "Adam iteration (–)",
+        "ylabel": "Elapsed time (s)",
+        "variants": [
+          {
+            "label": "Baseline",
+            "say": "Lux used absolute and relative solver tolerances of 1e-8 on one thread.",
+            "metrics": [
+              {
+                "value": "{{base.elapsed|1}}",
+                "unit": "s",
+                "label": "Time to iteration {{base.iterations|0}}"
+              },
+              {
+                "value": "{{base.loss|5}}",
+                "unit": "",
+                "label": "Training loss"
+              }
+            ],
+            "series": [
+              {
+                "run": "base",
+                "y": "elapsed",
+                "label": "Lux",
+                "x": "iteration",
+                "muted": false
+              }
+            ]
+          },
+          {
+            "label": "Revised",
+            "say": "Both tolerances were 0.0001. The timing includes the switch to SimpleChains.",
+            "metrics": [
+              {
+                "value": "{{fast.elapsed|1}}",
+                "unit": "s",
+                "label": "Time to iteration {{fast.iterations|0}}"
+              },
+              {
+                "value": "{{fast.loss|5}}",
+                "unit": "",
+                "label": "Training loss"
+              }
+            ],
+            "series": [
+              {
+                "run": "window",
+                "y": "elapsed",
+                "label": "SimpleChains",
+                "x": "iteration",
+                "muted": false
+              },
+              {
+                "run": "base",
+                "y": "elapsed",
+                "label": "Lux",
+                "x": "iteration",
+                "muted": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "live",
+      "eyebrow": "Proposed agent request · Saved simulation results",
+      "title": "Learned forces reduce acceleration error",
+      "form": "agent",
+      "action": "Use runs/adam_weights.csv for the neural model. Run both models on the Class A road. Plot driver acceleration errors against the nonlinear reference. Report root mean square errors.",
+      "chart": {
+        "title": "Driver acceleration error on the Class A road",
+        "xlabel": "Time (s)",
+        "ylabel": "Acceleration error (m/s²)",
+        "variants": [
+          {
+            "label": "Linear",
+            "say": "Compare the linear model with the nonlinear reference.",
+            "metrics": [
+              {
+                "value": "{{linear.rmse|4}}",
+                "unit": "m/s²",
+                "label": "Root mean square error"
+              }
+            ],
+            "series": [
+              {
+                "run": "linear",
+                "y": "error",
+                "label": "Linear model",
+                "x": "time",
+                "muted": false
+              }
+            ]
+          },
+          {
+            "label": "Adam",
+            "say": "Apply the saved weights to the same road.",
+            "metrics": [
+              {
+                "value": "{{neural.rmse|4}}",
+                "unit": "m/s²",
+                "label": "Root mean square error"
+              }
+            ],
+            "series": [
+              {
+                "run": "neural",
+                "y": "error",
+                "label": "Adam",
+                "x": "time",
+                "muted": false
+              },
+              {
+                "run": "linear",
+                "y": "error",
+                "label": "Linear model",
+                "x": "time",
+                "muted": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "result",
+      "eyebrow": "Optimizer comparison",
+      "title": "L-BFGS reduces acceleration error but increases position error",
+      "chart": {
+        "title": "Driver position error on the Class A road",
+        "xlabel": "Time (s)",
+        "ylabel": "Position error (mm)",
+        "variants": [
+          {
+            "label": "Adam",
+            "say": "Adam completed {{fast.steps|0}} iterations. Training loss reached {{fast.final|4}}.",
+            "metrics": [
+              {
+                "value": "{{neural.position|3}}",
+                "unit": "mm",
+                "label": "Position error"
+              },
+              {
+                "value": "{{neural.rmse|4}}",
+                "unit": "m/s²",
+                "label": "Acceleration error"
+              }
+            ],
+            "series": [
+              {
+                "run": "neural",
+                "y": "position_mm",
+                "label": "Adam",
+                "x": "time",
+                "muted": false
+              }
+            ]
+          },
+          {
+            "label": "L-BFGS",
+            "say": "Loss fell to {{candidate.loss|4}}. L-BFGS reached {{candidate.steps|0}} steps. Its gradient residual of {{candidate.gradient|3}} exceeded the 1e-8 limit.",
+            "metrics": [
+              {
+                "value": "{{candidate.position|3}}",
+                "unit": "mm",
+                "label": "Position error"
+              },
+              {
+                "value": "{{candidate.rmse|4}}",
+                "unit": "m/s²",
+                "label": "Acceleration error"
+              }
+            ],
+            "series": [
+              {
+                "run": "candidate",
+                "y": "position_mm",
+                "label": "L-BFGS candidate",
+                "x": "time",
+                "muted": false
+              },
+              {
+                "run": "neural",
+                "y": "position_mm",
+                "label": "Adam",
+                "x": "time",
+                "muted": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "usp",
+      "eyebrow": "Dyad capabilities",
+      "title": "The suspension model supports fitting and verification",
+      "items": [
+        {
+          "name": "Physical connections",
+          "claim": "Keep the mechanical load path",
+          "say": "Change selected forces while the masses and mechanical connections stay fixed.",
+          "proof": "The tire, body, seat and driver appear in both diagrams."
+        },
+        {
+          "name": "Training",
+          "claim": "Fit forces from motion signals",
+          "say": "Use recorded positions and acceleration when direct force measurements are unavailable.",
+          "proof": "The saved Adam fit reduces error on a separate simulated road."
+        },
+        {
+          "name": "Verification",
+          "claim": "Compare several outputs from one simulation",
+          "say": "A smaller training loss can conceal a larger position error.",
+          "proof": "The refinement comparison shows both errors for each fit."
+        }
+      ]
+    },
+    {
+      "type": "proof",
+      "eyebrow": "Verification",
+      "title": "The Adam fit reduces error in both driver signals",
+      "metrics": [
+        {
+          "value": "{{neural.rmse|4}}",
+          "unit": "m/s²",
+          "label": "Acceleration error with Adam"
+        },
+        {
+          "value": "{{neural.position|3}}",
+          "unit": "mm",
+          "label": "Position error with Adam"
+        }
+      ],
+      "reference": "The nonlinear simulation supplies the reference. Linear position error was {{linear.position|3}} mm. All errors use the root mean square over the full record.",
+      "limits": "One simulated road, vertical motion only. Vehicle measurements and other road profiles remain untested.",
+      "chart": {
+        "title": "Driver acceleration from the saved Class A simulation",
+        "xlabel": "Time (s)",
+        "ylabel": "Acceleration (m/s²)",
+        "series": [
+          {
+            "run": "neural",
+            "y": "prediction",
+            "label": "Adam",
+            "x": "time",
+            "muted": false
+          },
+          {
+            "run": "neural",
+            "y": "reference",
+            "label": "Nonlinear reference",
+            "x": "time",
+            "muted": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "replay",
+      "eyebrow": "Saved simulation",
+      "title": "Driver acceleration error on the same road",
+      "scenario": "A suspension engineer predicts how a driver moves on a smooth road. The linear model misses part of the motion.",
+      "ask": "Compare the error that each model accumulates during the same drive.",
+      "end": "Only the Adam fit stays below the error target in this comparison.",
+      "say": "Each sample adds squared acceleration error. The final reading gives the root mean square error over the full drive.",
+      "critical": {
+        "name": "Accumulated error",
+        "unit": "m/s²",
+        "y": "accumulated",
+        "must": "<=",
+        "limit": 0.04175470156352329,
+        "limit_label": "Half the linear error",
+        "digits": 4,
+        "ymin": 0,
+        "ymax": 0.09
+      },
+      "time": {
+        "x": "time",
+        "unit": "s",
+        "seconds": 10
+      },
+      "cases": [
+        {
+          "run": "linear",
+          "label": "Linear model",
+          "end": "Error exceeds the target"
+        },
+        {
+          "run": "neural",
+          "label": "Adam fit",
+          "end": "Error stays below the target"
+        }
+      ],
+      "scene": {
+        "kind": "diagram",
+        "model": "physical",
+        "part": {
+          "name": "Driver",
+          "box": [
+            91,
+            38,
+            8,
+            24
+          ]
+        }
+      }
+    },
+    {
+      "type": "conclusion",
+      "eyebrow": "Finding",
+      "title": "Adam reduces driver acceleration error by {{neural.reduction|1}}% on the simulated Class A road",
+      "findings": [
+        {
+          "value": "{{linear.rmse|4}}",
+          "unit": "m/s²",
+          "label": "Linear root mean square error"
+        },
+        {
+          "value": "{{neural.rmse|4}}",
+          "unit": "m/s²",
+          "label": "Adam root mean square error"
+        },
+        {
+          "value": "{{fast.speed|1}}",
+          "unit": "×",
+          "label": "Adam speedup from iteration one to {{fast.iterations|0}}"
+        }
+      ],
+      "meaning": "The Adam fit more than halves acceleration error and improves position prediction. L-BFGS reduces acceleration error further but misses the gradient limit and increases position error."
+    }
+  ]
+}

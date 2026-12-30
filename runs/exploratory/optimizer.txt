@@ -1,0 +1,21 @@
+tag = "tight"
+r.retcode = SciMLBase.ReturnCode.MaxIters
+r.original.objective = 0.2898993743051014
+r.original.stats = SciMLBase.OptimizationStats(200, 31.497244119644165, 221, 201, 0)
+raw.g_residual = 0.19776845706445728
+raw.stopped_by = (x_converged = false, f_converged = false, g_converged = false, f_limit_reached = false, g_limit_reached = false, h_limit_reached = false, time_limit = false, callback = false, f_increased = false, ls_failed = false, iterations = true, small_trustregion_radius = false)
+raw.f_abstol = 1.0e-12
+tag = "accurate"
+r.retcode = SciMLBase.ReturnCode.MaxIters
+r.original.objective = 0.2894540628755741
+r.original.stats = SciMLBase.OptimizationStats(200, 94.8863878250122, 224, 201, 0)
+raw.g_residual = 0.3255739371163325
+raw.stopped_by = (x_converged = false, f_converged = false, g_converged = false, f_limit_reached = false, g_limit_reached = false, h_limit_reached = false, time_limit = false, callback = false, f_increased = false, ls_failed = false, iterations = true, small_trustregion_radius = false)
+raw.f_abstol = 1.0e-12
+tag = "long"
+r.retcode = SciMLBase.ReturnCode.MaxIters
+r.original.objective = 0.20349693363173105
+r.original.stats = SciMLBase.OptimizationStats(2000, 393.0004630088806, 2234, 2001, 0)
+raw.g_residual = 0.20942995667053735
+raw.stopped_by = (x_converged = false, f_converged = false, g_converged = false, f_limit_reached = false, g_limit_reached = false, h_limit_reached = false, time_limit = false, callback = false, f_increased = false, ls_failed = false, iterations = true, small_trustregion_radius = false)
+raw.f_abstol = 0.0

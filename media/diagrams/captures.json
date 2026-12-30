@@ -1,0 +1,16 @@
+{
+ "media/diagrams/QuarterTruckFullNN.png": {
+  "model": "truck",
+  "component": "QuarterTruckSciMLDemo.QuarterTruckFullNN",
+  "how": "dyad render",
+  "source_hash": "a354deec15f1212c4b6f90817dadb4fec6b8def5a5ce01148e9bbc5cfbeb9fd8",
+  "sha256": "f7e9ef483d47b1ca7c08bcc59ab8a4f9e98b9676bd4a996d74c2814af292b6af"
+ },
+ "media/diagrams/QuarterTruckConfigurable.png": {
+  "model": "physical",
+  "component": "QuarterTruckSciMLDemo.QuarterTruckConfigurable",
+  "how": "dyad render",
+  "source_hash": "a354deec15f1212c4b6f90817dadb4fec6b8def5a5ce01148e9bbc5cfbeb9fd8",
+  "sha256": "6e81cf3f12cbf745b4ba5b1cbd098d6e2973595fc4719592ea6f1c897f2f3215"
+ }
+}

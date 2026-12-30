@@ -1,0 +1,13 @@
+Test Summary:           | Total  Time
+`QuarterTruckSciMLDemo` |     0  0.0s
+Test Summary:                          | Pass  Total     Time
+QuarterTruckSciMLDemo demo smoke tests |   12     12  1m38.2s
+Test Summary:                                                     | Pass  Total  Time
+Calibration/training analyses construct through the Dyad pipeline |    3      3  7.5s
+Test Summary:                                                   | Pass  Total     Time
+Physical calibration converges and recovers the synthetic truth |    4      4  5m09.8s
+Test Summary:                                      | Pass  Total  Time
+Optimizer acceptance retains raw stopping criteria |   12     12  0.3s
+Test Summary:                                   | Pass  Total  Time
+Transient exports require the requested horizon |    4      4  0.0s
+     Testing QuarterTruckSciMLDemo tests passed

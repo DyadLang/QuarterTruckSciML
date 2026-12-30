@@ -1,32 +1,38 @@
-# QuarterTruckSciML
+# QuarterTruckSciMLDemo
 
-A quarter truck is one wheel and the mass it carries — the smallest model that
-still predicts how rough a road feels to the person in the seat. Its
-hand-written
-equations are only approximately right, and this demo shows two ways of closing
-the gap with data.
+<!-- story:start sources=89f4af723263 body=c8e3f840f6fa - generated from deck/deck.json; edit that and build the deck again -->
+**Quarter truck suspension analysis.** Training speed and driver acceleration on a separate road profile.
 
-**1. Learn the missing physics** — `NNTrainingAnalysis` (DyadModelDiscovery).
-A neural network sits inside the model and learns three effects the equations
-leave out:
+## Problem
 
-- the tire stiffening as it squashes, and going slack when the wheel lifts off
-- the tire and body sticking before they slide
-- the seat cushion resisting fast motion more than a plain damper would
+Linear models simplify tire stiffness, friction and seat damping. These forces affect driver acceleration. Engineers need to check whether a fit from sinusoidal motion predicts the response on a different road.
 
-It trains on data from shaking the truck with a sine wave, then is checked
-against the true nonlinear truck on a road it never saw: ISO 8608 Class A, a
-standard smooth-highway roughness profile.
+**Requirement:** Reduce the root mean square error in driver acceleration by at least half on the simulated Class A road.
 
-**2. Recover the numbers** — `CalibrationAnalysis` (DyadModelOptimizer).
-From recordings of tire contact force, suspension travel, and seat acceleration
-on that same road, the calibrator works backwards to the four values that
-produced them:
+## Model
 
-- body mass
-- suspension stiffness
-- suspension damping
-- friction force
+The same suspension supplies the linear baseline and the nonlinear reference. The force laws differ.
+
+![Mechanical suspension diagram](media/diagrams/QuarterTruckConfigurable.png)
+
+## Result
+
+**Adam reduces driver acceleration error by 61.3% on the simulated Class A road.**
+
+![Accumulated error against time](media/readme-result.svg)
+
+| Result | Value |
+|---|---|
+| Linear root mean square error | 0.0835 m/s² |
+| Adam root mean square error | 0.0323 m/s² |
+| Adam speedup from iteration one to 300 | 10.1 × |
+
+The Adam fit more than halves acceleration error and improves position prediction. L-BFGS reduces acceleration error further but misses the gradient limit and increases position error.
+
+**Limits:** One simulated road, vertical motion only. Vehicle measurements and other road profiles remain untested.
+
+**Technical notes:** [`docs/notes.md`](docs/notes.md) discusses the model, the decisions behind it and what we learned.
+<!-- story:end -->
 
 ## Get this demo
 
@@ -34,8 +40,8 @@ This demo is part of the [DyadDemos](https://github.com/DyadLang/DyadDemos) coll
 Get it on its own with:
 
 ```sh
-git clone https://github.com/DyadLang/QuarterTruckSciML.git
-cd QuarterTruckSciML
+git clone https://github.com/DyadLang/QuarterTruckSciMLDemo.git
+cd QuarterTruckSciMLDemo
 ```
 
 ## Layout
@@ -47,7 +53,7 @@ cd QuarterTruckSciML
 | `dyad/truck_full_nn.dyad`             | `QuarterTruckFullNN` gray-box + ISO 8608 test harnesses  |
 | `dyad/nn_analyses.dyad`               | Adam + LBFGS NN training analyses                        |
 | `dyad/calibration.dyad`               | Calibration harness + `CalibrationAnalysis`              |
-| `src/QuarterTruckSciML.jl`            | ISO 8608 spectrum helpers (Julia)                        |
+| `src/QuarterTruckSciMLDemo.jl`            | ISO 8608 spectrum helpers (Julia)                        |
 | `scripts/generate_training_data.jl`   | Produce `assets/data/truck_sin_full_train.csv`           |
 | `scripts/train.jl`                    | Run Adam + LBFGS to retrain the NN                       |
 | `scripts/evaluate_training_fit.jl`    | Replay exported NN weights against all training samples |
@@ -65,7 +71,7 @@ REPL command), then activate this project:
 ```bash
 export JULIAUP_SERVER="https://juliahub.com/juliabin"
 export JULIAUP_DEPOT_PATH="$HOME/.julia/juliaup-depots/juliahub.com"
-cd QuarterTruckSciML
+cd QuarterTruckSciMLDemo
 julia +dyad-3.6.0 --project -e 'using Pkg; Pkg.instantiate()'
 ```
 
@@ -85,6 +91,15 @@ script has been removed. The tests construct the calibration and both NN
 training analyses without running them.
 
 ### NN-augmented gray-box validation
+
+To reproduce the presentation, use the **Adam** checkpoint. The [step-by-step guide](by-hand.md) covers both error calculations.
+
+```bash
+QUARTERTRUCK_WEIGHTS="$PWD/runs/adam_weights.csv" QUARTERTRUCK_VALIDATION_OUTPUT="$PWD/training-results/adam-road" \
+  julia +dyad-3.6.0 --project=. scripts/export_validation_csv.jl
+```
+
+#### Historical replay
 
 The pre-trained LBFGS weights are checked in at
 `assets/data/nn_weights_full_sin_lbfgs.csv`,
@@ -111,6 +126,27 @@ records actual optimizer return codes, losses, raw stopping criteria and timings
 in `training-results.txt`. Adam's full-budget finite checkpoint is written as
 `adam_weights.csv`; accepted LBFGS weights are exported only after checking both
 the success code and Optim's gradient criterion (`|g| ≤ 1e-8`).
+
+### Refine an existing Adam fit
+
+Run a separate diagnostic experiment with the saved Adam checkpoint. Choose a new output directory.
+The script tightens the function-change tolerance from `1e-4` to `1e-12` and keeps the 200-step budget.
+The strict training command above retains the original acceptance check.
+
+```bash
+julia +dyad-3.6.0 --project=. scripts/refine.jl runs/adam_weights.csv trial
+QUARTERTRUCK_WEIGHTS="$PWD/trial/lbfgs_candidate.csv" QUARTERTRUCK_VALIDATION_OUTPUT="$PWD/trial" \
+  julia +dyad-3.6.0 --project=. scripts/export_validation_csv.jl
+```
+
+A completed budget can produce a finite candidate with `MaxIters`. Inspect `trial/diagnostics.txt`.
+The candidate filename distinguishes it from accepted weights. Check all outputs on the same road.
+The exact candidate used for the presentation is in `runs/lbfgs_candidate.csv`.
+The [technical notes](docs/notes.md) explain the trade-off. To recompute the saved metrics, run
+`python3 scripts/score_runs.py`. The [slides](deck/deck.pdf) and [offline presentation](deck/deck.html)
+use these saved runs. Download the HTML before opening it.
+
+### Earlier validation
 
 The measured RC2 full run took 82 min 38.64 s. Adam completed 5000 iterations
 with `Default`. LBFGS returned `Success` after two iterations because its
