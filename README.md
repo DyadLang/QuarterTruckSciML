@@ -145,7 +145,7 @@ The exact candidate used for the presentation is in `runs/lbfgs_candidate.csv`.
 The [technical notes](docs/notes.md) explain the trade-off. Check the saved results without retraining or changing files with
 `julia +dyad-3.6.0 --project=. test/score_runs.jl`. To regenerate the derived CSVs and metrics, run
 `julia +dyad-3.6.0 --project=. scripts/score_runs.jl`. The [slides](deck/deck.pdf) and [offline presentation](deck/deck.html)
-use these saved runs. Download the HTML before opening it. See the [presenter notes](deck/notes.md) for slide cues.
+use these saved runs. Download the HTML before opening it.
 
 ### Earlier validation
 
